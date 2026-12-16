@@ -1,0 +1,88 @@
+{
+  "n_clips": 895,
+  "n_speakers": 51,
+  "diagnosis": "not_recorded",
+  "diagnosis_note": "No diagnosis field is stored with the 895 clips. Counts from a rejected submission are not used.",
+  "age_years": {
+    "n": 30,
+    "mean": 5.466666666666667,
+    "sd": 1.995397001952819,
+    "median": 5.0,
+    "min": 1.0,
+    "max": 9.0
+  },
+  "age_sources": {
+    "trailing_digit_of_letter_code": 24,
+    "umur_or_tahun_token": 6,
+    "not_coded": 21
+  },
+  "n_age_not_coded": 21,
+  "sex_code_counts": {
+    "M": 16,
+    "not_coded": 27,
+    "W": 8
+  },
+  "sex_note": "M and W are letters inside the folder code. They are not a checked clinical sex field.",
+  "n_role_labeled_folders": 1,
+  "camera": "not_recorded",
+  "distance": "not_recorded",
+  "frame_rate_hz": {
+    "29.250": 3,
+    "30.000": 826,
+    "29.231": 5,
+    "29.118": 4,
+    "29.032": 2,
+    "29.167": 5,
+    "29.375": 2,
+    "29.388": 4,
+    "29.091": 3,
+    "29.709": 1,
+    "29.455": 3,
+    "29.483": 1,
+    "24.000": 8,
+    "29.423": 4,
+    "29.444": 3,
+    "29.302": 8,
+    "29.189": 2,
+    "29.412": 2,
+    "29.333": 1,
+    "29.634": 1,
+    "29.286": 2,
+    "29.348": 2,
+    "28.929": 1,
+    "28.889": 1,
+    "29.000": 1
+  },
+  "frame_size": {
+    "480x848": 93,
+    "720x1280": 340,
+    "720x1272": 78,
+    "480x854": 127,
+    "1080x1920": 52,
+    "720x1290": 107,
+    "480x864": 26,
+    "714x1280": 46,
+    "464x832": 15,
+    "712x1280": 6,
+    "1080x1908": 2,
+    "1068x1920": 2,
+    "1072x1920": 1
+  },
+  "snr_db_definition": "10*log10(mean power of frames at or above the median / mean power of the quietest 10 percent). Frames are 25 ms with a 10 ms hop on 16 kHz mono.",
+  "snr_db_clips": {
+    "n": 895,
+    "mean": 20.822012627929304,
+    "sd": 8.721487199574366,
+    "median": 19.45225326473384,
+    "min": 3.2983829251445473,
+    "max": 60.483561436538274
+  },
+  "snr_db_speaker_medians": {
+    "n": 51,
+    "mean": 19.307255497903057,
+    "sd": 7.0998565836371474,
+    "median": 18.61537329067673,
+    "min": 8.61335860965646,
+    "max": 53.94517326893161
+  }
+}

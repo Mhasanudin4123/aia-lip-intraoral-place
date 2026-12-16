@@ -1,0 +1,361 @@
+{
+  "primary_endpoints": [
+    "speaker_equal_macro_f1",
+    "speaker_equal_balanced_accuracy"
+  ],
+  "secondary_endpoint": "pooled_accuracy",
+  "balanced_accuracy": "mean recall of classes present in the fold",
+  "macro_f1": "unweighted mean of the three bin F1 scores; an empty bin scores zero",
+  "per_bin_f1": "pooled over 895 clips",
+  "boot_seed": 20261126,
+  "n_boot": 10000,
+  "rows": {
+    "always_labial": {
+      "macro_f1_mean": 0.23034679840746347,
+      "macro_f1_sd": 0.048175111382455366,
+      "balanced_accuracy_mean": 0.37581699346405223,
+      "balanced_accuracy_sd": 0.07335709656575658,
+      "pooled_accuracy": 0.5798882681564246,
+      "pooled_macro_f1": 0.2446958981612447,
+      "pooled_balanced_accuracy": 0.3333333333333333,
+      "per_bin_f1": {
+        "labial": 0.7340876944837341,
+        "alveolar": 0.0,
+        "labiodental": 0.0
+      },
+      "alveolar_to_labial": 308,
+      "alveolar_n": 308
+    },
+    "mouth_only": {
+      "macro_f1_mean": 0.3591815579164178,
+      "macro_f1_sd": 0.1754754044876092,
+      "balanced_accuracy_mean": 0.4748540367982298,
+      "balanced_accuracy_sd": 0.16148609595399763,
+      "pooled_accuracy": 0.5016759776536313,
+      "pooled_macro_f1": 0.40718401785964886,
+      "pooled_balanced_accuracy": 0.41576939060788093,
+      "per_bin_f1": {
+        "labial": 0.5787847579814624,
+        "alveolar": 0.4666666666666667,
+        "labiodental": 0.1761006289308176
+      },
+      "alveolar_to_labial": 132,
+      "alveolar_n": 308
+    },
+    "lip_landmarks": {
+      "macro_f1_mean": 0.4300424733621729,
+      "macro_f1_sd": 0.16766247159779046,
+      "balanced_accuracy_mean": 0.5259276471720902,
+      "balanced_accuracy_sd": 0.1715025061662941,
+      "pooled_accuracy": 0.5787709497206703,
+      "pooled_macro_f1": 0.49382200415575167,
+      "pooled_balanced_accuracy": 0.5054625283289004,
+      "per_bin_f1": {
+        "labial": 0.6526104417670683,
+        "alveolar": 0.5320813771517997,
+        "labiodental": 0.2967741935483871
+      },
+      "alveolar_to_labial": 123,
+      "alveolar_n": 308
+    },
+    "audiovisual": {
+      "macro_f1_mean": 0.540677727497972,
+      "macro_f1_sd": 0.19206350992910903,
+      "balanced_accuracy_mean": 0.6444741341796503,
+      "balanced_accuracy_sd": 0.17110339690070708,
+      "pooled_accuracy": 0.6134078212290502,
+      "pooled_macro_f1": 0.5710759992413591,
+      "pooled_balanced_accuracy": 0.6281662253270549,
+      "per_bin_f1": {
+        "labial": 0.6512651265126512,
+        "alveolar": 0.6069364161849711,
+        "labiodental": 0.455026455026455
+      },
+      "alveolar_to_labial": 77,
+      "alveolar_n": 308
+    },
+    "crop96_iter1": {
+      "macro_f1_mean": 0.5194537790440709,
+      "macro_f1_sd": 0.1937655635296157,
+      "balanced_accuracy_mean": 0.6437721540986379,
+      "balanced_accuracy_sd": 0.190513116031742,
+      "pooled_accuracy": 0.5955307262569832,
+      "pooled_macro_f1": 0.556035906035906,
+      "pooled_balanced_accuracy": 0.6189296177395462,
+      "per_bin_f1": {
+        "labial": 0.6385281385281385,
+        "alveolar": 0.5795795795795796,
+        "labiodental": 0.45
+      },
+      "alveolar_to_labial": 90,
+      "alveolar_n": 308
+    },
+    "crop96_iter2": {
+      "macro_f1_mean": 0.5113219101898003,
+      "macro_f1_sd": 0.1961489270175805,
+      "balanced_accuracy_mean": 0.6265016444435086,
+      "balanced_accuracy_sd": 0.18932365196741993,
+      "pooled_accuracy": 0.5899441340782123,
+      "pooled_macro_f1": 0.5500198031726767,
+      "pooled_balanced_accuracy": 0.6139583526526743,
+      "per_bin_f1": {
+        "labial": 0.630901287553648,
+        "alveolar": 0.5779816513761468,
+        "labiodental": 0.4411764705882353
+      },
+      "alveolar_to_labial": 98,
+      "alveolar_n": 308
+    },
+    "crop96_pooling": {
+      "macro_f1_mean": 0.5038563577626838,
+      "macro_f1_sd": 0.19047175636903263,
+      "balanced_accuracy_mean": 0.625635038799808,
+      "balanced_accuracy_sd": 0.17712890994160896,
+      "pooled_accuracy": 0.5865921787709497,
+      "pooled_macro_f1": 0.5496910192299874,
+      "pooled_balanced_accuracy": 0.6193712026762009,
+      "per_bin_f1": {
+        "labial": 0.6212952799121844,
+        "alveolar": 0.5833333333333334,
+        "labiodental": 0.4444444444444444
+      },
+      "alveolar_to_labial": 93,
+      "alveolar_n": 308
+    }
+  },
+  "contrasts": {
+    "mouth_only": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.12883475950895434,
+          "cohens_d": 0.6822811586404992,
+          "wilcoxon_p": 4.664153053835013e-05,
+          "cluster_ci_95": [
+            0.07878938418305413,
+            0.18226867186922815
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.09903704333417758,
+          "cohens_d": 0.5565574006269038,
+          "wilcoxon_p": 0.0004237089483227602,
+          "cluster_ci_95": [
+            0.050752506631431896,
+            0.14901906043799037
+          ]
+        }
+      },
+      "minus_lip_landmarks": {
+        "macro_f1": {
+          "mean_delta": -0.07086091544575505,
+          "cohens_d": -0.3897088670351926,
+          "wilcoxon_p": 0.008026476810049532,
+          "cluster_ci_95": [
+            -0.11954224576142039,
+            -0.0217442582331065
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": -0.05107361037386033,
+          "cohens_d": -0.24820927930430872,
+          "wilcoxon_p": 0.043860203341514546,
+          "cluster_ci_95": [
+            -0.10542146948438957,
+            0.006159226021345467
+          ]
+        }
+      }
+    },
+    "lip_landmarks": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.1996956749547094,
+          "cohens_d": 1.0628802197129923,
+          "wilcoxon_p": 2.619306560979915e-08,
+          "cluster_ci_95": [
+            0.14916713827515427,
+            0.2514207851860946
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.15011065370803792,
+          "cohens_d": 0.8009793687672161,
+          "wilcoxon_p": 3.543982077385665e-06,
+          "cluster_ci_95": [
+            0.09948679031413624,
+            0.20176756466826387
+          ]
+        }
+      },
+      "minus_lip_landmarks": null
+    },
+    "audiovisual": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.3103309290905085,
+          "cohens_d": 1.4165573746122921,
+          "wilcoxon_p": 2.1002250112728297e-09,
+          "cluster_ci_95": [
+            0.2503677453796032,
+            0.37002794505405395
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.268657140715598,
+          "cohens_d": 1.3625196780466853,
+          "wilcoxon_p": 8.98103844752913e-09,
+          "cluster_ci_95": [
+            0.2139296796434016,
+            0.3226154907847218
+          ]
+        }
+      },
+      "minus_lip_landmarks": {
+        "macro_f1": {
+          "mean_delta": 0.1106352541357991,
+          "cohens_d": 0.5317652560157526,
+          "wilcoxon_p": 0.0008824284567292386,
+          "cluster_ci_95": [
+            0.05406623439491503,
+            0.16908584305823376
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.11854648700756006,
+          "cohens_d": 0.5257918635784484,
+          "wilcoxon_p": 0.0007965856259007172,
+          "cluster_ci_95": [
+            0.05735618779286107,
+            0.1823549459581965
+          ]
+        }
+      }
+    },
+    "crop96_iter1": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.2891069806366074,
+          "cohens_d": 1.3789396813751797,
+          "wilcoxon_p": 1.1767500110416035e-09,
+          "cluster_ci_95": [
+            0.23205155061987348,
+            0.3465512428162117
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.2679551606345856,
+          "cohens_d": 1.2804463578692287,
+          "wilcoxon_p": 2.20085227032882e-08,
+          "cluster_ci_95": [
+            0.21013329197194597,
+            0.32496637718966126
+          ]
+        }
+      },
+      "minus_lip_landmarks": {
+        "macro_f1": {
+          "mean_delta": 0.08941130568189803,
+          "cohens_d": 0.3827202872395597,
+          "wilcoxon_p": 0.012324451617218731,
+          "cluster_ci_95": [
+            0.02638036106344483,
+            0.15551435491413346
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.11784450692654765,
+          "cohens_d": 0.47614411042037136,
+          "wilcoxon_p": 0.0014932909642065746,
+          "cluster_ci_95": [
+            0.05068932450297077,
+            0.1871468166667472
+          ]
+        }
+      }
+    },
+    "crop96_iter2": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.2809751117823368,
+          "cohens_d": 1.3078019454553096,
+          "wilcoxon_p": 2.64640286367827e-09,
+          "cluster_ci_95": [
+            0.2226160193053025,
+            0.34031925270163804
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.25068465097945636,
+          "cohens_d": 1.1587699754173684,
+          "wilcoxon_p": 5.43376106557134e-08,
+          "cluster_ci_95": [
+            0.19092507684097507,
+            0.3092818159499731
+          ]
+        }
+      },
+      "minus_lip_landmarks": {
+        "macro_f1": {
+          "mean_delta": 0.08127943682762734,
+          "cohens_d": 0.34909799531500807,
+          "wilcoxon_p": 0.015190734966051288,
+          "cluster_ci_95": [
+            0.01758026697966261,
+            0.1462326448465013
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.1005739972714184,
+          "cohens_d": 0.39499155541351516,
+          "wilcoxon_p": 0.005680136235836663,
+          "cluster_ci_95": [
+            0.030975916196034813,
+            0.17077474804599976
+          ]
+        }
+      }
+    },
+    "crop96_pooling": {
+      "minus_always_labial": {
+        "macro_f1": {
+          "mean_delta": 0.27350955935522026,
+          "cohens_d": 1.3105985302410978,
+          "wilcoxon_p": 3.3256668527266867e-09,
+          "cluster_ci_95": [
+            0.2163231932163934,
+            0.33006073778707135
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.2498180453357557,
+          "cohens_d": 1.2181218439329924,
+          "wilcoxon_p": 5.0379929214153274e-08,
+          "cluster_ci_95": [
+            0.1926852056752016,
+            0.30530157037478695
+          ]
+        }
+      },
+      "minus_lip_landmarks": {
+        "macro_f1": {
+          "mean_delta": 0.07381388440051087,
+          "cohens_d": 0.40311385173181674,
+          "wilcoxon_p": 0.00437329889154991,
+          "cluster_ci_95": [
+            0.024213097624469864,
+            0.12424343329968335
+          ]
+        },
+        "balanced_accuracy": {
+          "mean_delta": 0.09970739162771781,
+          "cohens_d": 0.49561590115392146,
+          "wilcoxon_p": 0.0006935624072126698,
+          "cluster_ci_95": [
+            0.04565346800019741,
+            0.15499282695549524
+          ]
+        }
+      }
+    }
+  }
+}

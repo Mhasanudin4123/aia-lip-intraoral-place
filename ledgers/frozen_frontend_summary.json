@@ -1,0 +1,62 @@
+{
+  "frontend": "Auto-AVSR Conv3d-ResNet18 visual frontend",
+  "checkpoint": "nguyenvulebinh/auto_avsr_visual_trlrwlrs2lrs3vox2avsp_base",
+  "conformer_loaded": false,
+  "frozen": true,
+  "input": "stored 64x64 mouth ROI resized to 88x88",
+  "normalization": {
+    "mean": 0.421,
+    "std": 0.165
+  },
+  "head": "linear-64, depthwise conv k=7, masked mean, 3-way",
+  "head_params": 37763,
+  "labels": "purified phoneme place",
+  "pure_counts": {
+    "labial": 454,
+    "alveolar": 378,
+    "labiodental": 63
+  },
+  "n_folder_mismatch": 4,
+  "n_routing_folder_mismatch": 1,
+  "decision_rule": {
+    "routing_set": "D_N+T_D",
+    "routing_n": 308,
+    "signal_limit_if_above": 77,
+    "withdraw_lip_pixel_limit_if_at_or_below": 10,
+    "boot_seed": 20261125,
+    "locked_before_training": true
+  },
+  "decision": "neither_branch",
+  "speaker_equal_accuracy": 0.6624077181431783,
+  "speaker_equal_accuracy_sd": 0.15391566317805422,
+  "speaker_equal_accuracy_ci95": [
+    0.6222533817581496,
+    0.7050920347837955
+  ],
+  "speaker_equal_macro_f1": 0.5465878440057998,
+  "pooled_accuracy": 0.6458100558659218,
+  "pooled_macro_f1": 0.5527450281711538,
+  "routing_alveolar_to_labial": 74,
+  "routing_alveolar_n": 308,
+  "routing_error_fold_mean": 1.4509803921568627,
+  "routing_error_fold_ci95": [
+    0.9607843137254902,
+    2.0784313725490198
+  ],
+  "pure_alveolar_to_labial": 95,
+  "pure_alveolar_n": 378,
+  "recall": {
+    "labial": {
+      "n": 454,
+      "correct": 283
+    },
+    "alveolar": {
+      "n": 378,
+      "correct": 273
+    },
+    "labiodental": {
+      "n": 63,
+      "correct": 22
+    }
+  }
+}

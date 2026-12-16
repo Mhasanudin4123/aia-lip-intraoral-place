@@ -1,0 +1,23 @@
+{
+  "n_clips": 100,
+  "n_raters": 2,
+  "place_bins": [
+    "labial",
+    "alveolar",
+    "labiodental"
+  ],
+  "place_of_pair": {
+    "B_P": "labial",
+    "M_N": "labial",
+    "D_N": "alveolar",
+    "T_D": "alveolar",
+    "P_F": "labiodental"
+  },
+  "labels_were_not_to_be_printed": true,
+  "rater_a_rows_equal_stored_pair": 100,
+  "rater_b_rows_equal_stored_pair": 100,
+  "raters_equal_each_other": 100,
+  "kappa_three_place_bins": null,
+  "decision": "discarded_copied_labels",
+  "note": "Cohen's kappa on three place bins was not computed. Both sheets repeat the stored pair label on every row."
+}

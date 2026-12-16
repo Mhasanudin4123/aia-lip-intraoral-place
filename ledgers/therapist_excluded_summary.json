@@ -1,0 +1,290 @@
+{
+  "analysis": "clean_50_fold_retraining_excluding_therapist_folder",
+  "retrained": true,
+  "therapist_excluded_from": [
+    "training",
+    "inner_validation",
+    "testing"
+  ],
+  "architecture": "Place50Encoder",
+  "n_params": 76719,
+  "trained_from_scratch": true,
+  "arms_trained_together": [
+    "audio",
+    "mouth",
+    "joint"
+  ],
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "torch": "2.6.0+cu124",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "numpy": "2.5.2",
+    "feature_archive_sha256": "a90505cce7cd2b8871c43a7e6e1b68aead34af136058971d8923378650d46431",
+    "feature_archive_bytes": 165659090,
+    "whisper_checkpoint_name": "openai/whisper-tiny",
+    "whisper_revision_in_archive": false,
+    "shared_feature_archive": true,
+    "seed0": 42,
+    "batch": 8,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "epochs": 80,
+    "patience": 12,
+    "amp": true
+  },
+  "contamination_audit": {
+    "analysis": "replay_of_51_fold_inner_split",
+    "retrained": false,
+    "therapist_clips": 81,
+    "folds_as_test": 1,
+    "folds_with_therapist_clips_in_training": 40,
+    "folds_with_therapist_clips_in_inner_validation": 10,
+    "note": "On every fold that did not hold out the therapist folder, all 81 clips entered either training or inner validation. Scoring them out afterwards does not remove them from those pools."
+  },
+  "pass_rule": {
+    "contrast": "joint_minus_audio",
+    "accuracy_cluster_ci_entirely_above_zero": true,
+    "macro_f1_mean_delta_at_least": 0.05,
+    "boot_seed": 20261215,
+    "n_boot": 10000,
+    "applied_to_folds": 50
+  },
+  "equation_2_passed": false,
+  "arms": {
+    "audio": {
+      "arm": "audio",
+      "n_folds": 50,
+      "n_clips": 814,
+      "speaker_equal_accuracy": 0.5856902082237547,
+      "speaker_equal_accuracy_sd": 0.1870120490533022,
+      "speaker_equal_macro_f1": 0.4964505306357359,
+      "speaker_equal_macro_f1_sd": 0.19245592933789346,
+      "pooled_accuracy": 0.5847665847665847,
+      "pooled_macro_f1": 0.5339624850060902,
+      "n_correct": 476,
+      "alveolar_to_labial": 80,
+      "alveolar_n": 269,
+      "alveolar_recall_n": 168,
+      "labial_n": 483,
+      "labial_recall_n": 269
+    },
+    "mouth": {
+      "arm": "mouth",
+      "n_folds": 50,
+      "n_clips": 814,
+      "speaker_equal_accuracy": 0.49233162921496715,
+      "speaker_equal_accuracy_sd": 0.1814345176780957,
+      "speaker_equal_macro_f1": 0.38779772117716815,
+      "speaker_equal_macro_f1_sd": 0.1608997703112073,
+      "pooled_accuracy": 0.49017199017199015,
+      "pooled_macro_f1": 0.4120828868612743,
+      "n_correct": 399,
+      "alveolar_to_labial": 84,
+      "alveolar_n": 269,
+      "alveolar_recall_n": 157,
+      "labial_n": 483,
+      "labial_recall_n": 225
+    },
+    "joint": {
+      "arm": "joint",
+      "n_folds": 50,
+      "n_clips": 814,
+      "speaker_equal_accuracy": 0.6195634391665393,
+      "speaker_equal_accuracy_sd": 0.16636296969959896,
+      "speaker_equal_macro_f1": 0.540307646211324,
+      "speaker_equal_macro_f1_sd": 0.20502599455488127,
+      "pooled_accuracy": 0.6130221130221131,
+      "pooled_macro_f1": 0.5651065648617668,
+      "n_correct": 499,
+      "alveolar_to_labial": 74,
+      "alveolar_n": 269,
+      "alveolar_recall_n": 185,
+      "labial_n": 483,
+      "labial_recall_n": 277
+    }
+  },
+  "contrasts": {
+    "joint_minus_audio": {
+      "speaker_equal_accuracy": {
+        "mean_delta": 0.03387323094278461,
+        "sd_delta": 0.1520330303151339,
+        "cohens_d": 0.22280178769277578,
+        "wilcoxon_p": 0.2180449980823702,
+        "cluster_ci_95": [
+          -0.007991150077976066,
+          0.07719428192823154
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      },
+      "macro_f1": {
+        "mean_delta": 0.04385711557558802,
+        "sd_delta": 0.13907953242896334,
+        "cohens_d": 0.3153383881102222,
+        "wilcoxon_p": 0.0596158193505315,
+        "cluster_ci_95": [
+          0.004874173216391568,
+          0.08225814634825888
+        ],
+        "ci_entirely_above_zero": true,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      },
+      "alveolar_to_labial": {
+        "mean_delta": -0.12,
+        "sd_delta": 1.3498299212591676,
+        "cohens_d": -0.08890008890006748,
+        "wilcoxon_p": 0.45990884416889743,
+        "cluster_ci_95": [
+          -0.5,
+          0.24
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      }
+    },
+    "mouth_minus_audio": {
+      "speaker_equal_accuracy": {
+        "mean_delta": -0.09335857900878759,
+        "sd_delta": 0.22637594770206967,
+        "cohens_d": -0.4124050278134811,
+        "wilcoxon_p": 0.012014427983093798,
+        "cluster_ci_95": [
+          -0.15819942385891256,
+          -0.03140799043374779
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      },
+      "macro_f1": {
+        "mean_delta": -0.10865280945856767,
+        "sd_delta": 0.18811300859446467,
+        "cohens_d": -0.5775932790072194,
+        "wilcoxon_p": 0.00040583008699464487,
+        "cluster_ci_95": [
+          -0.16166560060499843,
+          -0.05661594113694957
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      },
+      "alveolar_to_labial": {
+        "mean_delta": 0.08,
+        "sd_delta": 1.80520788559215,
+        "cohens_d": 0.04431622564827974,
+        "wilcoxon_p": 0.9751819699611349,
+        "cluster_ci_95": [
+          -0.42,
+          0.58
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50,
+        "n_boot": 10000,
+        "boot_seed": 20261215
+      }
+    }
+  },
+  "paper_rounding": {
+    "arms": {
+      "audio": {
+        "fold_mean_pct": 58.57,
+        "sd_pct": 18.7,
+        "pooled_pct": 58.48,
+        "fold_macro_f1": 0.496,
+        "alveolar_to_labial": "80/269",
+        "n_correct": 476,
+        "n_clips": 814
+      },
+      "mouth": {
+        "fold_mean_pct": 49.23,
+        "sd_pct": 18.14,
+        "pooled_pct": 49.02,
+        "fold_macro_f1": 0.388,
+        "alveolar_to_labial": "84/269",
+        "n_correct": 399,
+        "n_clips": 814
+      },
+      "joint": {
+        "fold_mean_pct": 61.96,
+        "sd_pct": 16.64,
+        "pooled_pct": 61.3,
+        "fold_macro_f1": 0.54,
+        "alveolar_to_labial": "74/269",
+        "n_correct": 499,
+        "n_clips": 814
+      }
+    },
+    "contrasts": {
+      "joint_minus_audio": {
+        "speaker_equal_accuracy": {
+          "points": 3.39,
+          "d": 0.22,
+          "p": 0.218,
+          "ci_points": [
+            -0.8,
+            7.72
+          ]
+        },
+        "macro_f1": {
+          "mean_delta": 0.044,
+          "d": 0.32,
+          "p": 0.06,
+          "ci": [
+            0.005,
+            0.082
+          ]
+        },
+        "alveolar_to_labial": {
+          "mean_delta": -0.12,
+          "d": -0.09,
+          "p": 0.46,
+          "ci": [
+            -0.5,
+            0.24
+          ]
+        }
+      },
+      "mouth_minus_audio": {
+        "speaker_equal_accuracy": {
+          "points": -9.34,
+          "d": -0.41,
+          "p": 0.012,
+          "ci_points": [
+            -15.82,
+            -3.14
+          ]
+        },
+        "macro_f1": {
+          "mean_delta": -0.109,
+          "d": -0.58,
+          "p": 0.0,
+          "ci": [
+            -0.162,
+            -0.057
+          ]
+        },
+        "alveolar_to_labial": {
+          "mean_delta": 0.08,
+          "d": 0.04,
+          "p": 0.975,
+          "ci": [
+            -0.42,
+            0.58
+          ]
+        }
+      }
+    },
+    "equation_2_passed": false
+  }
+}

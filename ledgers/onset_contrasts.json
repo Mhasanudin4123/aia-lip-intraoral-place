@@ -1,0 +1,650 @@
+{
+  "archive": "features_mouth_roi_intraoral_50hz_loso51.npz",
+  "onset": "mean of the first four 50 Hz frames",
+  "phoneme_rule": "Fonem_ tag, else the letter before the final digits, else a trailing _Letter. Four stems name a letter outside the pair folder; the named letter is kept.",
+  "n_clips": 895,
+  "n_unresolved": 0,
+  "n_folder_mismatch": 4,
+  "phoneme_counts": {
+    "B": 113,
+    "P": 198,
+    "T": 95,
+    "D": 123,
+    "M": 143,
+    "N": 160,
+    "F": 63
+  },
+  "pure_class_counts": {
+    "labial_bpm": 454,
+    "alveolar_tdn": 378,
+    "labiodental_f": 63
+  },
+  "published_table2_reproduction": {
+    "alveolar_minus_labial_pairs": {
+      "exact": [
+        0.20295592624008046,
+        -0.043550474231924104,
+        -0.059595455819800316,
+        0.13758074967095643
+      ],
+      "rounded": [
+        0.2,
+        -0.04,
+        -0.06,
+        0.14
+      ],
+      "published": [
+        0.2,
+        -0.04,
+        -0.06,
+        0.14
+      ],
+      "max_abs_diff": 0.0
+    },
+    "labiodental_minus_labial_pairs": {
+      "exact": [
+        0.23382768953996477,
+        -0.2520774299897116,
+        -0.03663918290557392,
+        0.07113757950123684
+      ],
+      "rounded": [
+        0.23,
+        -0.25,
+        -0.04,
+        0.07
+      ],
+      "published": [
+        0.23,
+        -0.26,
+        -0.04,
+        0.07
+      ],
+      "max_abs_diff": 0.010000000000000009
+    },
+    "alveolar_minus_labiodental_pairs": {
+      "exact": [
+        -0.034364100190881125,
+        0.19656578909304637,
+        -0.028921701682824468,
+        0.06785398843007634
+      ],
+      "rounded": [
+        -0.03,
+        0.2,
+        -0.03,
+        0.07
+      ],
+      "published": [
+        -0.03,
+        0.2,
+        -0.03,
+        0.07
+      ],
+      "max_abs_diff": 0.0
+    },
+    "T_D_minus_D_N": {
+      "exact": [
+        -0.12075540150075348,
+        0.018750242574501932,
+        0.05453819814580923,
+        0.028529122791284785
+      ],
+      "rounded": [
+        -0.12,
+        0.02,
+        0.05,
+        0.03
+      ],
+      "published": [
+        -0.13,
+        0.02,
+        0.05,
+        0.03
+      ],
+      "max_abs_diff": 0.010000000000000009
+    },
+    "P_F_minus_B_P": {
+      "exact": [
+        0.4751389715406728,
+        -0.22559529683825844,
+        -0.045898161337651955,
+        -0.029484109067321213
+      ],
+      "rounded": [
+        0.48,
+        -0.23,
+        -0.05,
+        -0.03
+      ],
+      "published": [
+        0.45,
+        -0.23,
+        -0.05,
+        -0.03
+      ],
+      "max_abs_diff": 0.02999999999999997
+    },
+    "M_N_minus_B_P": {
+      "exact": [
+        0.5760204064081593,
+        0.03269598283650868,
+        -0.023835351302631546,
+        -0.25137992699365763
+      ],
+      "rounded": [
+        0.58,
+        0.03,
+        -0.02,
+        -0.25
+      ],
+      "published": [
+        0.57,
+        0.03,
+        -0.02,
+        -0.26
+      ],
+      "max_abs_diff": 0.010000000000000009
+    }
+  },
+  "primary_contrast": "aperture alveolar {t,d,n} minus labial {b,p,m}",
+  "primary": {
+    "d": 0.32340996967439284,
+    "cluster_ci_95": [
+      0.17664987496337883,
+      0.4910827256531816
+    ],
+    "ci_contains_zero": false,
+    "ci_contains_0_20": true,
+    "n_boot": 10000,
+    "boot_seed": 20261124,
+    "role": "confirmatory"
+  },
+  "retain_published_d_0_57": true,
+  "retention_rule": {
+    "contrast": "aperture /m/ minus /b,p/",
+    "d_at_least": 0.4,
+    "cluster_ci_must_exclude": 0.2,
+    "observed_d": 0.5126412513000965,
+    "cluster_ci_95": [
+      0.283032788000917,
+      0.7528290814239786
+    ]
+  },
+  "contrasts": [
+    {
+      "contrast": "alveolar_minus_labial",
+      "n_first": 378,
+      "n_second": 454,
+      "mean_first": [
+        0.25935410070553344,
+        0.39592412870300153,
+        0.010056490468214756,
+        0.26402094117339725
+      ],
+      "sd_first": [
+        0.09316343224014398,
+        0.2614221212711622,
+        0.04569540323008367,
+        0.26579561200775587
+      ],
+      "mean_second": [
+        0.2289863139255555,
+        0.4096882542651552,
+        0.0105364117484736,
+        0.2481997191087847
+      ],
+      "sd_second": [
+        0.09450631256254385,
+        0.25470979350065137,
+        0.06059801208990915,
+        0.2735322370943914
+      ],
+      "cells": {
+        "aperture": {
+          "d": 0.32340996967439284,
+          "cluster_ci_95": [
+            0.17664987496337883,
+            0.4910827256531816
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "confirmatory"
+        },
+        "dark": {
+          "d": -0.05339478986500175,
+          "cluster_ci_95": [
+            -0.203549237951595,
+            0.1051093597589557
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": -0.00883214996027607,
+          "cluster_ci_95": [
+            -0.07575849557490436,
+            0.10708168410141852
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": 0.05858722256871239,
+          "cluster_ci_95": [
+            -0.07604675697341932,
+            0.17609840445112454
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    },
+    {
+      "contrast": "labiodental_minus_labial",
+      "n_first": 63,
+      "n_second": 454,
+      "mean_first": [
+        0.26335982434333316,
+        0.3602773324934196,
+        0.010123618666468593,
+        0.26214136374849095
+      ],
+      "sd_first": [
+        0.10289234939328121,
+        0.2431919010504602,
+        0.0359379739350991,
+        0.2472454672557365
+      ],
+      "mean_second": [
+        0.2289863139255555,
+        0.4096882542651552,
+        0.0105364117484736,
+        0.2481997191087847
+      ],
+      "sd_second": [
+        0.09450631256254385,
+        0.25470979350065137,
+        0.06059801208990915,
+        0.2735322370943914
+      ],
+      "cells": {
+        "aperture": {
+          "d": 0.35972536626660734,
+          "cluster_ci_95": [
+            0.0243669632736687,
+            0.7102915804250661
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "dark": {
+          "d": -0.19502958865292555,
+          "cluster_ci_95": [
+            -0.4054435367836287,
+            0.03991126199602271
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": -0.007094461039474173,
+          "cluster_ci_95": [
+            -0.14812551895441026,
+            0.25238732060887564
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": 0.05153972273001199,
+          "cluster_ci_95": [
+            -0.19925724271812786,
+            0.32043981602203453
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    },
+    {
+      "contrast": "alveolar_minus_labiodental",
+      "n_first": 378,
+      "n_second": 63,
+      "mean_first": [
+        0.25935410070553344,
+        0.39592412870300153,
+        0.010056490468214756,
+        0.26402094117339725
+      ],
+      "sd_first": [
+        0.09316343224014398,
+        0.2614221212711622,
+        0.04569540323008367,
+        0.26579561200775587
+      ],
+      "mean_second": [
+        0.26335982434333316,
+        0.3602773324934196,
+        0.010123618666468593,
+        0.26214136374849095
+      ],
+      "sd_second": [
+        0.10289234939328121,
+        0.2431919010504602,
+        0.0359379739350991,
+        0.2472454672557365
+      ],
+      "cells": {
+        "aperture": {
+          "d": -0.0423446325229176,
+          "cluster_ci_95": [
+            -0.3275442289012728,
+            0.250694207934277
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "dark": {
+          "d": 0.13767211721080722,
+          "cluster_ci_95": [
+            -0.12147481170875303,
+            0.3751370590630349
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": -0.0015102824007355686,
+          "cluster_ci_95": [
+            -0.30951952398925814,
+            0.18015054941871964
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": 0.007139758215742725,
+          "cluster_ci_95": [
+            -0.29153601923896216,
+            0.264124819717857
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    },
+    {
+      "contrast": "m_minus_bp",
+      "n_first": 143,
+      "n_second": 311,
+      "mean_first": [
+        0.26130328204977765,
+        0.41917265787105223,
+        0.007305353695212123,
+        0.21371234921002566
+      ],
+      "sd_first": [
+        0.09664292042690048,
+        0.22241799766613116,
+        0.048064743965385695,
+        0.258081641094648
+      ],
+      "mean_second": [
+        0.21412674337326043,
+        0.40532725839491957,
+        0.012022075097722447,
+        0.2640572557503363
+      ],
+      "sd_second": [
+        0.08983257307355921,
+        0.2684833864063872,
+        0.06558027421030133,
+        0.27932551921125187
+      ],
+      "cells": {
+        "aperture": {
+          "d": 0.5126412513000965,
+          "cluster_ci_95": [
+            0.283032788000917,
+            0.7528290814239786
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "dark": {
+          "d": 0.05431487100944675,
+          "cluster_ci_95": [
+            -0.09051802168645318,
+            0.21040759178631774
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": -0.07780126101369299,
+          "cluster_ci_95": [
+            -0.19100374087057334,
+            0.01874037601233279
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": -0.18452860642442623,
+          "cluster_ci_95": [
+            -0.32914466248591123,
+            -0.027459388504247714
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    },
+    {
+      "contrast": "n_minus_m",
+      "n_first": 160,
+      "n_second": 143,
+      "mean_first": [
+        0.2764444093336351,
+        0.40179802407355963,
+        0.012526317448595137,
+        0.2386177906105452
+      ],
+      "sd_first": [
+        0.09409901949835406,
+        0.24142156698865816,
+        0.055705681975857846,
+        0.2572225056661727
+      ],
+      "mean_second": [
+        0.26130328204977765,
+        0.41917265787105223,
+        0.007305353695212123,
+        0.21371234921002566
+      ],
+      "sd_second": [
+        0.09664292042690048,
+        0.22241799766613116,
+        0.048064743965385695,
+        0.258081641094648
+      ],
+      "cells": {
+        "aperture": {
+          "d": 0.15886590766524153,
+          "cluster_ci_95": [
+            -0.11095195810428828,
+            0.4749557177079051
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "dark": {
+          "d": -0.07468145077474705,
+          "cluster_ci_95": [
+            -0.27890809967715413,
+            0.15691641905952924
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": 0.09994106098920721,
+          "cluster_ci_95": [
+            0.0014227842789838274,
+            0.29225087602074906
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": 0.09667204285385785,
+          "cluster_ci_95": [
+            -0.10755075027710968,
+            0.27956895880481963
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    },
+    {
+      "contrast": "f_minus_p",
+      "n_first": 63,
+      "n_second": 198,
+      "mean_first": [
+        0.26335982434333316,
+        0.3602773324934196,
+        0.010123618666468593,
+        0.26214136374849095
+      ],
+      "sd_first": [
+        0.10289234939328121,
+        0.2431919010504602,
+        0.0359379739350991,
+        0.2472454672557365
+      ],
+      "mean_second": [
+        0.21517277306246788,
+        0.4093997479106871,
+        0.01663526783112952,
+        0.2455743456071334
+      ],
+      "sd_second": [
+        0.08080541537228976,
+        0.2753619955301569,
+        0.08137721873396436,
+        0.2787453673950661
+      ],
+      "cells": {
+        "aperture": {
+          "d": 0.5563877432943369,
+          "cluster_ci_95": [
+            0.15132338087300726,
+            1.0015759435835052
+          ],
+          "ci_contains_zero": false,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "dark": {
+          "d": -0.18328382775084848,
+          "cluster_ci_95": [
+            -0.4064802944011514,
+            0.06845121807588747
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "teeth": {
+          "d": -0.08905728842934421,
+          "cluster_ci_95": [
+            -0.21451591643813284,
+            0.12636609601112073
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": false,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        },
+        "tongue": {
+          "d": 0.061011846574820415,
+          "cluster_ci_95": [
+            -0.192993528369778,
+            0.32449942100240137
+          ],
+          "ci_contains_zero": true,
+          "ci_contains_0_20": true,
+          "n_boot": 10000,
+          "boot_seed": 20261124,
+          "role": "exploratory"
+        }
+      }
+    }
+  ]
+}

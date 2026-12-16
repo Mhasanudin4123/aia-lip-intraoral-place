@@ -1,0 +1,457 @@
+{
+  "architecture": "MaskedPlace50Encoder",
+  "n_params": 76719,
+  "clips_retained": 895,
+  "empty_frames_masked_on_mouth_and_joint": 691,
+  "audio_arm_masks_empty_crops": false,
+  "label_audit": {
+    "routing_counts": {
+      "labial": 519,
+      "alveolar": 308,
+      "labiodental": 68
+    },
+    "purified_counts": {
+      "labial": 454,
+      "alveolar": 378,
+      "labiodental": 63
+    },
+    "clips_whose_bin_differs": 76,
+    "M_N_folder_N_routed_labial": 68,
+    "N_routed_labial": 70,
+    "P_in_P_F_routed_labiodental": 4,
+    "stem_outside_pair_folder": 4,
+    "empty_frames": 691,
+    "clips_with_any_empty_frame": 585,
+    "valid_frames": 47720
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "torch": "2.6.0+cu124",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "numpy": "2.5.2",
+    "feature_archive_sha256": "a90505cce7cd2b8871c43a7e6e1b68aead34af136058971d8923378650d46431",
+    "feature_archive_bytes": 165659090,
+    "whisper_checkpoint_name": "openai/whisper-tiny",
+    "whisper_revision_in_archive": false,
+    "shared_feature_archive": true,
+    "seed0": 42,
+    "batch": 8,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "epochs": 80,
+    "patience": 12,
+    "amp": true,
+    "empty_crop_mask": true,
+    "encoder": "MaskedPlace50Encoder"
+  },
+  "label_sets": {
+    "routing": {
+      "boot_seed": 20261218,
+      "n_boot": 10000,
+      "equation_2_passed": false,
+      "pass_rule": {
+        "contrast": "joint_minus_audio",
+        "accuracy_cluster_ci_entirely_above_zero": true,
+        "macro_f1_mean_delta_at_least": 0.05
+      },
+      "arms": {
+        "audio": {
+          "arm": "audio",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.6069738944669844,
+          "speaker_equal_accuracy_sd": 0.17445046388850638,
+          "speaker_equal_macro_f1": 0.5347517552153553,
+          "speaker_equal_macro_f1_sd": 0.1953841176782028,
+          "pooled_accuracy": 0.5988826815642458,
+          "pooled_macro_f1": 0.5642346622598636,
+          "n_correct": 536,
+          "alveolar_to_labial": 94,
+          "alveolar_n": 308,
+          "alveolar_recall_n": 192,
+          "labial_n": 519,
+          "labial_recall_n": 299,
+          "labiodental_n": 68,
+          "labiodental_recall_n": 45
+        },
+        "mouth": {
+          "arm": "mouth",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.4789460220767822,
+          "speaker_equal_accuracy_sd": 0.18592848554351227,
+          "speaker_equal_macro_f1": 0.3708071799901684,
+          "speaker_equal_macro_f1_sd": 0.16757880537533132,
+          "pooled_accuracy": 0.47150837988826816,
+          "pooled_macro_f1": 0.39217969499487254,
+          "n_correct": 422,
+          "alveolar_to_labial": 106,
+          "alveolar_n": 308,
+          "alveolar_recall_n": 168,
+          "labial_n": 519,
+          "labial_recall_n": 238,
+          "labiodental_n": 68,
+          "labiodental_recall_n": 16
+        },
+        "joint": {
+          "arm": "joint",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.6103589297070918,
+          "speaker_equal_accuracy_sd": 0.1499136621709328,
+          "speaker_equal_macro_f1": 0.5400174325639695,
+          "speaker_equal_macro_f1_sd": 0.19723041233479582,
+          "pooled_accuracy": 0.6156424581005586,
+          "pooled_macro_f1": 0.5721456014099061,
+          "n_correct": 551,
+          "alveolar_to_labial": 77,
+          "alveolar_n": 308,
+          "alveolar_recall_n": 210,
+          "labial_n": 519,
+          "labial_recall_n": 298,
+          "labiodental_n": 68,
+          "labiodental_recall_n": 43
+        }
+      },
+      "contrasts": {
+        "joint_minus_audio": {
+          "speaker_equal_accuracy": {
+            "mean_delta": 0.003385035240107445,
+            "sd_delta": 0.1352153409866391,
+            "cohens_d": 0.025034402275529468,
+            "wilcoxon_p": 0.8462841502963979,
+            "cluster_ci_95": [
+              -0.03290862261967057,
+              0.04106795953680138
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "macro_f1": {
+            "mean_delta": 0.0052656773486143464,
+            "sd_delta": 0.1206525437872004,
+            "cohens_d": 0.043643318104075644,
+            "wilcoxon_p": 0.7388777179180349,
+            "cluster_ci_95": [
+              -0.027214887652097057,
+              0.03822040648953692
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "alveolar_to_labial": {
+            "mean_delta": -0.3333333333333333,
+            "sd_delta": 1.3808210118138653,
+            "cohens_d": -0.24140227479245893,
+            "wilcoxon_p": 0.08623041639748011,
+            "cluster_ci_95": [
+              -0.7058823529411765,
+              0.0392156862745098
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          }
+        },
+        "mouth_minus_audio": {
+          "speaker_equal_accuracy": {
+            "mean_delta": -0.12802787239020216,
+            "sd_delta": 0.20721833154472463,
+            "cohens_d": -0.6178404749965455,
+            "wilcoxon_p": 0.00014723017401619903,
+            "cluster_ci_95": [
+              -0.18246440244356374,
+              -0.07088234659043649
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "macro_f1": {
+            "mean_delta": -0.16394457522518693,
+            "sd_delta": 0.20250107154699531,
+            "cohens_d": -0.809598556550502,
+            "wilcoxon_p": 7.002871082544616e-06,
+            "cluster_ci_95": [
+              -0.21871307453564556,
+              -0.1088512842340353
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "alveolar_to_labial": {
+            "mean_delta": 0.23529411764705882,
+            "sd_delta": 2.112706655398403,
+            "cohens_d": 0.11137093597245139,
+            "wilcoxon_p": 0.5922397439935618,
+            "cluster_ci_95": [
+              -0.3137254901960784,
+              0.8431372549019608
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          }
+        },
+        "joint_minus_mouth": {
+          "speaker_equal_accuracy": {
+            "mean_delta": 0.13141290763030958,
+            "sd_delta": 0.15308614883994506,
+            "cohens_d": 0.8584245447760674,
+            "wilcoxon_p": 1.8628486746990886e-06,
+            "cluster_ci_95": [
+              0.09025503685598824,
+              0.1722995892772394
+            ],
+            "ci_entirely_above_zero": true,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "macro_f1": {
+            "mean_delta": 0.16921025257380123,
+            "sd_delta": 0.16512069888504474,
+            "cohens_d": 1.0247670565552707,
+            "wilcoxon_p": 1.4522341063452507e-07,
+            "cluster_ci_95": [
+              0.12447882686853741,
+              0.21333379431080127
+            ],
+            "ci_entirely_above_zero": true,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          },
+          "alveolar_to_labial": {
+            "mean_delta": -0.5686274509803921,
+            "sd_delta": 1.7000576691487181,
+            "cohens_d": -0.33447538945240046,
+            "wilcoxon_p": 0.024367782924907915,
+            "cluster_ci_95": [
+              -1.0588235294117647,
+              -0.11764705882352941
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261218
+          }
+        }
+      }
+    },
+    "purified": {
+      "boot_seed": 20261219,
+      "n_boot": 10000,
+      "equation_2_passed": false,
+      "pass_rule": {
+        "contrast": "joint_minus_audio",
+        "accuracy_cluster_ci_entirely_above_zero": true,
+        "macro_f1_mean_delta_at_least": 0.05
+      },
+      "arms": {
+        "audio": {
+          "arm": "audio",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.5998741390253727,
+          "speaker_equal_accuracy_sd": 0.1346219039876447,
+          "speaker_equal_macro_f1": 0.5176343517211557,
+          "speaker_equal_macro_f1_sd": 0.17873080305272424,
+          "pooled_accuracy": 0.6,
+          "pooled_macro_f1": 0.5685307747399438,
+          "n_correct": 537,
+          "alveolar_to_labial": 125,
+          "alveolar_n": 378,
+          "alveolar_recall_n": 233,
+          "labial_n": 454,
+          "labial_recall_n": 264,
+          "labiodental_n": 63,
+          "labiodental_recall_n": 40
+        },
+        "mouth": {
+          "arm": "mouth",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.5986631950012385,
+          "speaker_equal_accuracy_sd": 0.16998794765564318,
+          "speaker_equal_macro_f1": 0.46164179113402654,
+          "speaker_equal_macro_f1_sd": 0.1764628046368851,
+          "pooled_accuracy": 0.5832402234636872,
+          "pooled_macro_f1": 0.4756670433981183,
+          "n_correct": 522,
+          "alveolar_to_labial": 99,
+          "alveolar_n": 378,
+          "alveolar_recall_n": 241,
+          "labial_n": 454,
+          "labial_recall_n": 266,
+          "labiodental_n": 63,
+          "labiodental_recall_n": 15
+        },
+        "joint": {
+          "arm": "joint",
+          "n_folds": 51,
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.6405936692801847,
+          "speaker_equal_accuracy_sd": 0.1780461803302199,
+          "speaker_equal_macro_f1": 0.5762611506084088,
+          "speaker_equal_macro_f1_sd": 0.19719095250725313,
+          "pooled_accuracy": 0.6502793296089385,
+          "pooled_macro_f1": 0.6144097624291412,
+          "n_correct": 582,
+          "alveolar_to_labial": 92,
+          "alveolar_n": 378,
+          "alveolar_recall_n": 273,
+          "labial_n": 454,
+          "labial_recall_n": 268,
+          "labiodental_n": 63,
+          "labiodental_recall_n": 41
+        }
+      },
+      "contrasts": {
+        "joint_minus_audio": {
+          "speaker_equal_accuracy": {
+            "mean_delta": 0.040719530254812064,
+            "sd_delta": 0.186252812032211,
+            "cohens_d": 0.21862504952435996,
+            "wilcoxon_p": 0.1374463542492456,
+            "cluster_ci_95": [
+              -0.009883124034420595,
+              0.09155402672336353
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "macro_f1": {
+            "mean_delta": 0.05862679888725299,
+            "sd_delta": 0.1757670125230444,
+            "cohens_d": 0.33354836066996935,
+            "wilcoxon_p": 0.02404309350244505,
+            "cluster_ci_95": [
+              0.011454509738926174,
+              0.10742093573756231
+            ],
+            "ci_entirely_above_zero": true,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "alveolar_to_labial": {
+            "mean_delta": -0.6470588235294118,
+            "sd_delta": 2.0280387512250813,
+            "cohens_d": -0.31905643969486414,
+            "wilcoxon_p": 0.018354602757311485,
+            "cluster_ci_95": [
+              -1.2156862745098038,
+              -0.09803921568627451
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          }
+        },
+        "mouth_minus_audio": {
+          "speaker_equal_accuracy": {
+            "mean_delta": -0.0012109440241340882,
+            "sd_delta": 0.20246576982043593,
+            "cohens_d": -0.0059809815022167775,
+            "wilcoxon_p": 0.8713126371161922,
+            "cluster_ci_95": [
+              -0.055373022547380996,
+              0.054174391254861474
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "macro_f1": {
+            "mean_delta": -0.05599256058712909,
+            "sd_delta": 0.2240057753970901,
+            "cohens_d": -0.24996034360106276,
+            "wilcoxon_p": 0.08125245122833404,
+            "cluster_ci_95": [
+              -0.11522768292512522,
+              0.005351910907950774
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "alveolar_to_labial": {
+            "mean_delta": -0.5098039215686274,
+            "sd_delta": 2.602864184083433,
+            "cohens_d": -0.19586266724398946,
+            "wilcoxon_p": 0.062426014290599546,
+            "cluster_ci_95": [
+              -1.2352941176470589,
+              0.21568627450980393
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          }
+        },
+        "joint_minus_mouth": {
+          "speaker_equal_accuracy": {
+            "mean_delta": 0.041930474278946174,
+            "sd_delta": 0.15500003364720977,
+            "cohens_d": 0.2705191301707209,
+            "wilcoxon_p": 0.05893567319984552,
+            "cluster_ci_95": [
+              -0.0006331886195145674,
+              0.08257854551430995
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "macro_f1": {
+            "mean_delta": 0.11461935947438211,
+            "sd_delta": 0.16457354183838047,
+            "cohens_d": 0.6964628590557262,
+            "wilcoxon_p": 4.664153053835013e-05,
+            "cluster_ci_95": [
+              0.06936892765617698,
+              0.15864952443973684
+            ],
+            "ci_entirely_above_zero": true,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          },
+          "alveolar_to_labial": {
+            "mean_delta": -0.13725490196078433,
+            "sd_delta": 1.58769780302345,
+            "cohens_d": -0.08644900918759452,
+            "wilcoxon_p": 0.8036552551836349,
+            "cluster_ci_95": [
+              -0.5882352941176471,
+              0.2549019607843137
+            ],
+            "ci_entirely_above_zero": false,
+            "n_folds": 51,
+            "n_boot": 10000,
+            "boot_seed": 20261219
+          }
+        }
+      }
+    }
+  }
+}

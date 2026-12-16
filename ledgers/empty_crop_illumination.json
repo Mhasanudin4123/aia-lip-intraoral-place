@@ -1,0 +1,305 @@
+{
+  "empty_definition": "64x64 crop whose pixels are all zero, counted inside the stored length",
+  "empty_frames": 691,
+  "valid_frames": 47720,
+  "empty_share": 0.014480301760268231,
+  "clips_with_any_empty_frame": 585,
+  "clips_entirely_empty": 0,
+  "clips_usable_for_illumination_onset": 888,
+  "by_pair": [
+    {
+      "pair": "B_P",
+      "clips": 309,
+      "frames": 16059,
+      "empty_frames": 207,
+      "empty_share": 0.01288996824210723,
+      "clips_with_any_empty": 196,
+      "clips_entirely_empty": 0
+    },
+    {
+      "pair": "M_N",
+      "clips": 210,
+      "frames": 12569,
+      "empty_frames": 205,
+      "empty_share": 0.01630996897127854,
+      "clips_with_any_empty": 154,
+      "clips_entirely_empty": 0
+    },
+    {
+      "pair": "D_N",
+      "clips": 206,
+      "frames": 10607,
+      "empty_frames": 145,
+      "empty_share": 0.013670217780710852,
+      "clips_with_any_empty": 126,
+      "clips_entirely_empty": 0
+    },
+    {
+      "pair": "P_F",
+      "clips": 68,
+      "frames": 3363,
+      "empty_frames": 73,
+      "empty_share": 0.021706809396372286,
+      "clips_with_any_empty": 48,
+      "clips_entirely_empty": 0
+    },
+    {
+      "pair": "T_D",
+      "clips": 102,
+      "frames": 5122,
+      "empty_frames": 61,
+      "empty_share": 0.011909410386567747,
+      "clips_with_any_empty": 61,
+      "clips_entirely_empty": 0
+    }
+  ],
+  "by_phoneme": [
+    {
+      "phoneme": "B",
+      "clips": 113,
+      "frames": 5792,
+      "empty_frames": 79,
+      "empty_share": 0.013639502762430939
+    },
+    {
+      "phoneme": "P",
+      "clips": 198,
+      "frames": 10370,
+      "empty_frames": 131,
+      "empty_share": 0.012632594021215044
+    },
+    {
+      "phoneme": "T",
+      "clips": 95,
+      "frames": 4673,
+      "empty_frames": 56,
+      "empty_share": 0.011983736357800128
+    },
+    {
+      "phoneme": "D",
+      "clips": 123,
+      "frames": 6138,
+      "empty_frames": 93,
+      "empty_share": 0.015151515151515152
+    },
+    {
+      "phoneme": "M",
+      "clips": 143,
+      "frames": 8176,
+      "empty_frames": 137,
+      "empty_share": 0.016756360078277886
+    },
+    {
+      "phoneme": "N",
+      "clips": 160,
+      "frames": 9403,
+      "empty_frames": 126,
+      "empty_share": 0.013399978730192491
+    },
+    {
+      "phoneme": "F",
+      "clips": 63,
+      "frames": 3168,
+      "empty_frames": 69,
+      "empty_share": 0.021780303030303032
+    }
+  ],
+  "illumination": {
+    "pixel_source": "stored 64x64 grayscale crop, not the inner-lip polygon of Equation (4)",
+    "tongue_retested": false,
+    "reason_tongue_omitted": "the stored crop has no red or green channel",
+    "clahe": {
+      "clip_limit": 2.0,
+      "tile": [
+        8,
+        8
+      ]
+    },
+    "lock": "inner-training speakers only; seed 42+fold; tie keeps the lower cut; held-out pure /t,d,n/ minus /b,p,m/",
+    "pass_rule_absolute_held_out_d": 0.5,
+    "cluster_seed": 20261215,
+    "n_boot": 10000,
+    "conditions": {
+      "raw": {
+        "fixed_dark_55": {
+          "d": -0.04830203439200972,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "fixed_teeth_165": {
+          "d": -0.004159419081988768,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "locked_dark": {
+          "held_out_d": -0.01875954546543279,
+          "cluster_ci_95": [
+            -0.15224842231407548,
+            0.14385760869750686
+          ],
+          "abs_d": 0.01875954546543279,
+          "passes_0_50": false,
+          "median_locked_cut": 74.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        },
+        "locked_teeth": {
+          "held_out_d": -0.13355776950686085,
+          "cluster_ci_95": [
+            -0.2687655399090845,
+            0.004111225846119535
+          ],
+          "abs_d": 0.13355776950686085,
+          "passes_0_50": false,
+          "median_locked_cut": 119.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        }
+      },
+      "equalize": {
+        "fixed_dark_55": {
+          "d": 0.08837791486805523,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "fixed_teeth_165": {
+          "d": -0.11837112298764678,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "locked_dark": {
+          "held_out_d": 0.07634718061986984,
+          "cluster_ci_95": [
+            -0.040409841564353795,
+            0.19457723085287518
+          ],
+          "abs_d": 0.07634718061986984,
+          "passes_0_50": false,
+          "median_locked_cut": 79.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        },
+        "locked_teeth": {
+          "held_out_d": 0.052037935304228226,
+          "cluster_ci_95": [
+            -0.09832328271286456,
+            0.1800664609017112
+          ],
+          "abs_d": 0.052037935304228226,
+          "passes_0_50": false,
+          "median_locked_cut": 115.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        }
+      },
+      "clahe": {
+        "fixed_dark_55": {
+          "d": -0.034091419559174226,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "fixed_teeth_165": {
+          "d": 0.09958797949698013,
+          "n_alveolar": 376,
+          "n_labial": 451
+        },
+        "locked_dark": {
+          "held_out_d": -0.057581243677677724,
+          "cluster_ci_95": [
+            -0.17076554551807457,
+            0.07773986792686274
+          ],
+          "abs_d": 0.057581243677677724,
+          "passes_0_50": false,
+          "median_locked_cut": 80.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        },
+        "locked_teeth": {
+          "held_out_d": 0.07296812350276254,
+          "cluster_ci_95": [
+            -0.09257060156029451,
+            0.20172767748232429
+          ],
+          "abs_d": 0.07296812350276254,
+          "passes_0_50": false,
+          "median_locked_cut": 173.0,
+          "n_folds_locked": 51,
+          "n_heldout_alveolar": 376,
+          "n_heldout_labial": 451
+        }
+      }
+    }
+  },
+  "scoring": {
+    "retrained": false,
+    "note": "Stored clip predictions are reused. Dropping a clip removes it from the scored aggregate. Empty frames inside a retained clip are not masked.",
+    "rules": {
+      "all_clips": {
+        "audio": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.597891079777613,
+          "speaker_equal_accuracy_sd": 0.1425541168276881,
+          "pooled_accuracy": 0.587709497206704
+        },
+        "mouth": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.49079330616194333,
+          "speaker_equal_accuracy_sd": 0.1578809827801648,
+          "pooled_accuracy": 0.5005586592178771
+        },
+        "joint": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.6129857354168685,
+          "speaker_equal_accuracy_sd": 0.13939246792730056,
+          "pooled_accuracy": 0.6134078212290502
+        }
+      },
+      "drop_clips_with_any_empty_frame": {
+        "audio": {
+          "n_clips": 310,
+          "speaker_equal_accuracy": 0.6600111358175875,
+          "speaker_equal_accuracy_sd": 0.25833798217461307,
+          "pooled_accuracy": 0.6290322580645161
+        },
+        "mouth": {
+          "n_clips": 310,
+          "speaker_equal_accuracy": 0.5178814789820483,
+          "speaker_equal_accuracy_sd": 0.2901594797683774,
+          "pooled_accuracy": 0.5129032258064516
+        },
+        "joint": {
+          "n_clips": 310,
+          "speaker_equal_accuracy": 0.6143015095102382,
+          "speaker_equal_accuracy_sd": 0.2671094150556905,
+          "pooled_accuracy": 0.6161290322580645
+        }
+      },
+      "drop_entirely_empty_clips": {
+        "audio": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.597891079777613,
+          "speaker_equal_accuracy_sd": 0.1425541168276881,
+          "pooled_accuracy": 0.587709497206704
+        },
+        "mouth": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.49079330616194333,
+          "speaker_equal_accuracy_sd": 0.1578809827801648,
+          "pooled_accuracy": 0.5005586592178771
+        },
+        "joint": {
+          "n_clips": 895,
+          "speaker_equal_accuracy": 0.6129857354168685,
+          "speaker_equal_accuracy_sd": 0.13939246792730056,
+          "pooled_accuracy": 0.6134078212290502
+        }
+      }
+    }
+  }
+}
