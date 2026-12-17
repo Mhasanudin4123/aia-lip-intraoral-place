@@ -1,0 +1,249 @@
+{
+  "analysis": "gated_mix_under_clean_50_fold_and_empty_frame_masking",
+  "manuscript_table": "Supplementary Table S9",
+  "definition_z": "Equation (10). z(t) is feature-wise. Reported means average the 64 channels, then the frames. Labial and alveolar are the routing bins of the training label.",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "torch": "2.6.0+cu124",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "numpy": "2.5.2",
+    "feature_archive_sha256": "a90505cce7cd2b8871c43a7e6e1b68aead34af136058971d8923378650d46431",
+    "feature_archive_bytes": 165659090,
+    "whisper_checkpoint_name": "openai/whisper-tiny",
+    "whisper_revision_in_archive": false,
+    "shared_feature_archive": true,
+    "seed0": 42,
+    "batch": 8,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "epochs": 80,
+    "patience": 12,
+    "amp": true
+  },
+  "clean50": {
+    "equation_2_passed": false,
+    "boot_seed": 20261220,
+    "empty_frames_in_loss": true,
+    "arm": {
+      "fold_mean_pct": 61.97,
+      "sd_pct": 15.27,
+      "pooled_pct": 60.81,
+      "fold_macro_f1": 0.54,
+      "pooled_macro_f1": 0.565,
+      "alveolar_to_labial": "77/269",
+      "n_clips": 814,
+      "n_correct": 495
+    },
+    "versus_audio": {
+      "accuracy": {
+        "points": 3.41,
+        "d": 0.21,
+        "p": 0.141,
+        "ci_points": [
+          -0.81,
+          7.7
+        ]
+      },
+      "macro_f1": {
+        "mean_delta": 0.043,
+        "d": 0.32,
+        "p": 0.028,
+        "ci": [
+          0.007,
+          0.08
+        ]
+      },
+      "alveolar_to_labial": {
+        "mean_delta": -0.06,
+        "d": -0.04,
+        "p": 0.64,
+        "ci": [
+          -0.44,
+          0.32
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50
+      }
+    },
+    "versus_concatenation": {
+      "accuracy": {
+        "points": 0.02,
+        "d": 0.0,
+        "p": 0.78,
+        "ci_points": [
+          -3.52,
+          3.4
+        ]
+      },
+      "macro_f1": {
+        "mean_delta": -0.001,
+        "d": -0.0,
+        "p": 0.504,
+        "ci": [
+          -0.036,
+          0.031
+        ]
+      }
+    },
+    "gate": {
+      "definition": "z is the mean of the 64 logistic channels. A larger value weights the acoustic state. A smaller value weights the visual state.",
+      "evaluated_on": "held-out fold, FP32",
+      "empty_frame_gate_receives_loss_gradient": true,
+      "frame_weighted_mean_z": {
+        "empty": 0.4945,
+        "valid": 0.5146,
+        "labial_valid": 0.515,
+        "alveolar_valid": 0.514
+      },
+      "n_frames": {
+        "empty": 623,
+        "valid": 42921,
+        "labial_valid": 26480,
+        "alveolar_valid": 13414
+      },
+      "folds_in_empty_contrast": 50,
+      "folds_in_place_contrast": 50,
+      "empty_boot_seed": 20261222,
+      "place_boot_seed": 20261224,
+      "empty_minus_valid": {
+        "mean_delta": -0.022,
+        "d": -1.04,
+        "p": 0.0,
+        "ci": [
+          -0.028,
+          -0.016
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50
+      },
+      "labial_minus_alveolar_valid": {
+        "mean_delta": -0.001,
+        "d": -0.09,
+        "p": 0.592,
+        "ci": [
+          -0.003,
+          0.001
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 50
+      }
+    }
+  },
+  "masked_routing": {
+    "equation_2_passed": false,
+    "boot_seed": 20261221,
+    "empty_frames_in_loss": false,
+    "arm": {
+      "fold_mean_pct": 63.29,
+      "sd_pct": 15.1,
+      "pooled_pct": 63.13,
+      "fold_macro_f1": 0.561,
+      "pooled_macro_f1": 0.593,
+      "alveolar_to_labial": "87/308",
+      "n_clips": 895,
+      "n_correct": 565
+    },
+    "versus_audio": {
+      "accuracy": {
+        "points": 2.59,
+        "d": 0.17,
+        "p": 0.196,
+        "ci_points": [
+          -1.37,
+          6.8
+        ]
+      },
+      "macro_f1": {
+        "mean_delta": 0.026,
+        "d": 0.18,
+        "p": 0.288,
+        "ci": [
+          -0.011,
+          0.069
+        ]
+      },
+      "alveolar_to_labial": {
+        "mean_delta": -0.137,
+        "d": -0.1,
+        "p": 0.456,
+        "ci": [
+          -0.471,
+          0.216
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 51
+      }
+    },
+    "versus_concatenation": {
+      "accuracy": {
+        "points": 2.25,
+        "d": 0.22,
+        "p": 0.173,
+        "ci_points": [
+          -0.45,
+          5.13
+        ]
+      },
+      "macro_f1": {
+        "mean_delta": 0.021,
+        "d": 0.2,
+        "p": 0.225,
+        "ci": [
+          -0.007,
+          0.052
+        ]
+      }
+    },
+    "gate": {
+      "definition": "z is the mean of the 64 logistic channels. A larger value weights the acoustic state. A smaller value weights the visual state.",
+      "evaluated_on": "held-out fold, FP32",
+      "empty_frame_gate_receives_loss_gradient": false,
+      "frame_weighted_mean_z": {
+        "empty": 0.4963,
+        "valid": 0.5146,
+        "labial_valid": 0.5153,
+        "alveolar_valid": 0.5131
+      },
+      "n_frames": {
+        "empty": 691,
+        "valid": 47029,
+        "labial_valid": 28216,
+        "alveolar_valid": 15523
+      },
+      "folds_in_empty_contrast": 51,
+      "folds_in_place_contrast": 51,
+      "empty_boot_seed": 20261223,
+      "place_boot_seed": 20261225,
+      "empty_minus_valid": {
+        "mean_delta": -0.023,
+        "d": -1.0,
+        "p": 0.0,
+        "ci": [
+          -0.029,
+          -0.017
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 51
+      },
+      "labial_minus_alveolar_valid": {
+        "mean_delta": 0.0,
+        "d": 0.01,
+        "p": 0.482,
+        "ci": [
+          -0.002,
+          0.002
+        ],
+        "ci_entirely_above_zero": false,
+        "n_folds": 51
+      }
+    }
+  },
+  "audio_comparators": {
+    "clean50": "ledgers/therapist_excluded_audio.json",
+    "clean50_concatenation": "ledgers/therapist_excluded_joint.json",
+    "masked_routing": "ledgers/empty_mask_routing_audio.json",
+    "masked_routing_concatenation": "ledgers/empty_mask_routing_joint.json"
+  }
+}

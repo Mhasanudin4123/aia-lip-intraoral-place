@@ -21,6 +21,9 @@ Identifiable recordings remain in hospital custody under an institutional ethics
 | `ledgers/film_fusion.json` | Table 10, FiLM arm |
 | `ledgers/gated_fusion.json` | Table 10, gated arm |
 | `ledgers/conditional_fusion_summary.json` | Table 10 paired contrasts |
+| `ledgers/gated_retrain_clean50.json` | Supplementary Table S9, clean 50-fold gated mix. Fold predictions and held-out gate sums |
+| `ledgers/gated_retrain_masked.json` | Supplementary Table S9, empty-frame-masked gated mix. Fold predictions and held-out gate sums |
+| `ledgers/gated_retrain_summary.json` | Supplementary Table S9 paired contrasts and gate statistics |
 | `ledgers/empty_mask_routing_audio.json` | Supplementary Table S7(d), acoustic arm |
 | `ledgers/empty_mask_routing_mouth.json` | Supplementary Table S7(d), mouth arm |
 | `ledgers/empty_mask_routing_joint.json` | Supplementary Table S7(d), joint arm |
