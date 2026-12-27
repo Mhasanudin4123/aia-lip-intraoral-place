@@ -1,57 +1,59 @@
-# De-identified ledgers for visual place-of-articulation cues
+# De-identified ledgers and code: visual place-of-articulation cues
 
-Public companion to the manuscript “Evaluating Visual Place-of-Articulation Cues in Pediatric Clinical Audiovisual Recordings: A Speaker-Disjoint Ablation Study,” prepared for the *Journal of King Saud University – Computer and Information Sciences*.
+Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Articulation Information to Audio? A Controlled Evaluation on Hospital Speech-Therapy Recordings".
 
-These files are fold-level predictions and summary scores for 895 clips and 51 speaker folds. They contain no video, no mouth-crop pixels, no speaker identifiers, and no source file names. Folder names were removed. Fold order is the alphabetical roster used by the 51-fold protocol.
+## Contents
 
-Identifiable recordings remain in hospital custody under an institutional ethics approval and are not in this repository. The feature archive is not released.
+- `ledgers/`: per-fold reference labels and predictions (`fold`, `seed`, `y_true`, `y_pred` or `proba`). Place classes are 0 = labial, 1 = alveolar, 2 = labiodental.
+- `code/`: training and scoring scripts as run, with local paths replaced by `<PROJECT_ROOT>` and one private folder mapping removed. The scripts import data loaders and model classes from a private companion project and need the restricted recordings, so **they document the procedure but do not run on their own**.
 
-## What each file supports
-
-| File | Manuscript use |
+| Ledger name | Analysis |
 |---|---|
-| `ledgers/matched_encoder_audio.json` | Table 8, acoustic arm. Fold labels and probabilities |
-| `ledgers/matched_encoder_mouth.json` | Table 8, mouth arm |
-| `ledgers/matched_encoder_joint.json` | Table 8, joint arm |
-| `ledgers/matched_encoder_summary.json` | Table 8 paired contrasts |
-| `ledgers/therapist_excluded_audio.json` | Supplementary Table S3, acoustic arm |
-| `ledgers/therapist_excluded_mouth.json` | Supplementary Table S3, mouth arm |
-| `ledgers/therapist_excluded_joint.json` | Supplementary Table S3, joint arm |
-| `ledgers/therapist_excluded_summary.json` | Supplementary Table S3 paired contrasts |
-| `ledgers/film_fusion.json` | Table 10, FiLM arm |
-| `ledgers/gated_fusion.json` | Table 10, gated arm |
-| `ledgers/conditional_fusion_summary.json` | Table 10 paired contrasts |
-| `ledgers/gated_retrain_clean50.json` | Supplementary Table S9, clean 50-fold gated mix. Fold predictions and held-out gate sums |
-| `ledgers/gated_retrain_masked.json` | Supplementary Table S9, empty-frame-masked gated mix. Fold predictions and held-out gate sums |
-| `ledgers/gated_retrain_summary.json` | Supplementary Table S9 paired contrasts and gate statistics |
-| `ledgers/empty_mask_routing_audio.json` | Supplementary Table S7(d), acoustic arm |
-| `ledgers/empty_mask_routing_mouth.json` | Supplementary Table S7(d), mouth arm |
-| `ledgers/empty_mask_routing_joint.json` | Supplementary Table S7(d), joint arm |
-| `ledgers/empty_mask_purified_audio.json` | Supplementary Table S7(e), acoustic arm |
-| `ledgers/empty_mask_purified_mouth.json` | Supplementary Table S7(e), mouth arm |
-| `ledgers/empty_mask_purified_joint.json` | Supplementary Table S7(e), joint arm |
-| `ledgers/empty_mask_summary.json` | Supplementary Table S7(f) paired contrasts |
-| `ledgers/empty_crop_illumination.json` | Supplementary Table S7(a)–(c) |
-| `ledgers/acoustic_five_folds.json` | Section 5.4 acoustic five-class head, fold predictions |
-| `ledgers/acoustic_five_summary.json` | Section 5.4 aggregate scores |
-| `ledgers/frozen_frontend_folds.json` | Section 5.5 and Supplementary Table S6, fold predictions |
-| `ledgers/frozen_frontend_summary.json` | Supplementary Table S6 aggregate scores |
-| `ledgers/onset_vectors.csv` | Onset means at 0–80 ms, one row per clip, fold index only |
-| `ledgers/onset_contrasts.json` | Supplementary Tables S1 and S8 |
-| `ledgers/threshold_lock.json` | Supplementary Table S5 |
-| `ledgers/cohort_summary.json` | Table 4 cohort fields, without folder names |
-| `ledgers/place_primary_endpoints.json` | Supplementary Tables S2 and S4 |
-| `ledgers/rater_sheet_audit.json` | Discarded 100-clip sheets. Both raters copied the stored label |
-| `ledgers/mouth_only_place_summary.json` | Mouth-only place. Pooled accuracy is 50.17% |
-| `ledgers/mouth_fusion_five_way_summary.json` | Mouth fused with audio. Speaker-equal accuracy is 56.97% |
-| `ledgers/place_then_manner_summary.json` | Composed five-way accuracy and the locked true-place ceiling |
-| `ledgers/place96_iteration1_summary.json` | Figure 3 count matrix and the first 96×96 row |
-| `ledgers/place96_iteration2_summary.json` | Second 96×96 training |
-| `ledgers/place96_layer_pooling_summary.json` | Layer-pooling 96×96 training |
-| `ledgers/oracle_manner_blend_summary.json` | Withheld manner blend. Not an endpoint, and not used to choose the place-encoder hyperparameters |
-| `ledgers/mouth_archive_status.json` | Crop size, frame rate, and clip count of the withheld feature archive |
-| `figures/` | The three manuscript figures in PNG and draw.io |
+| `table3_*` | Primary matched ablation, 50 folds |
+| `unmasked_*`, `crop_only_*`, `groupnorm_*`, `onset_*`, `crossattn_*`, `stemfree_audio_*` | Sensitivity analyses |
+| `film`, `gated` | Conditional fusion operators |
+| `mouth3d`, `crop96_*`, `frontend_head`, `fusion_*` | Higher-capacity visual variants and pretrained fusion |
+| `child42_*` | One fold per child group (42 groups) |
+| `lima_seed_*` | Table 3 arms with four further training seeds |
+| `akustik_*` | Stronger acoustic baseline (Whisper-Tiny, WavLM layer mean, formants) |
+
+`tabel_run_lama.md` keeps tables of earlier runs that were moved out of the supplement.
+
+No video, audio, face image, speaker identifier, folder name, or source file name is included. A speaker fold is not the same as a child, so only the `child42_*` ledgers use child-grouped folds, and that grouping is unverified.
+
+## Files that correspond to the current supplement
+
+These earlier ledgers all use the clips of the 895-clip archive with the first video extraction.
+
+| File | Supplementary table |
+|---|---|
+| `ledgers/frozen_frontend_folds.json`, `ledgers/frozen_frontend_summary.json` | S6 |
+| `ledgers/onset_contrasts.json`, `ledgers/onset_vectors.csv` | S11 and S12 (`onset_vectors.csv` carries pair-folder labels only) |
+| `ledgers/threshold_lock.json` | S13 |
+| `ledgers/empty_crop_illumination.json` | S14, panels (a) and (b) |
+| `ledgers/empty_mask_purified_audio.json`, `..._mouth.json`, `..._joint.json`, `ledgers/empty_mask_summary.json` | S14, panels (c) and (d) |
+
+## Earlier analyses that the current manuscript does not report
+
+The remaining ledgers belong to earlier analyses. Most of them store the five pair-folder labels, and many recordings are filed in more than one pair folder, so these labels are not a reliable target. Their scores must not be compared with the manuscript.
+
+- `matched_encoder_*`, `therapist_excluded_*`
+- `film_fusion`, `gated_fusion`, `conditional_fusion_summary`, `gated_retrain_*`
+- `empty_mask_routing_*`
+- `acoustic_five_*`, `mouth_only_place_summary`, `mouth_fusion_five_way_summary`
+- `place_then_manner_summary`, `oracle_manner_blend_summary`, `place_primary_endpoints`
+- `place96_iteration1_summary`, `place96_iteration2_summary`, `place96_layer_pooling_summary`
+- `rater_sheet_audit` (discarded rating sheets; not a label audit)
+- `cohort_summary`, `mouth_archive_status`
+
+The files in `figures/` belong to an earlier version of the manuscript.
+
+The files in `figures/` belong to an earlier version of the manuscript.
+
+## Ethics
+
+Identifiable recordings remain in hospital custody. The study was approved by the ethics committee of Dr. Soeharto Heerdjan Mental Hospital, Jakarta (No. PP.06.02/D.XXXVIII/2834/2025, 25 March 2025, valid until 25 March 2026). An application to extend the approval is in progress. An earlier version of this repository gave an incorrect approval number.
 
 ## License
 
-The ledgers and figures in this repository are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Ledgers and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
