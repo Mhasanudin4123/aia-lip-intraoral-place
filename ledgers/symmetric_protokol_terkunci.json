@@ -1,0 +1,28 @@
+{
+  "locked_on": "2026-12-28T16:32:52",
+  "status": "post hoc; written after all asymmetric-normalization results were seen",
+  "question": "does the joint-minus-audio decision hold when train, validation, and test are normalized alike",
+  "normalization": "one mean and SD per channel pooled over inner-training frames, applied to all clips; no held-out or per-speaker statistics",
+  "design": "50 folders, BatchNorm2d; joint and primary audio arms, plus stem-free audio control",
+  "seed_offsets": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "summary": "fold metrics averaged over five seeds; each seed also reported",
+  "gain_rule": "Equation (2), unchanged",
+  "report_all_results": true,
+  "bootstrap_seed": 20261380,
+  "check_fold1": {
+    "inner_training": {
+      "abs_mean_max": 2.579222564236261e-05,
+      "sd_median": 1.000000238418579
+    },
+    "test": {
+      "abs_mean_max": 0.3147561848163605,
+      "sd_median": 0.9897864460945129
+    }
+  }
+}

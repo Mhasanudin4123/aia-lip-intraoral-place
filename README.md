@@ -25,6 +25,10 @@ No video, audio, face image, speaker identifier, folder name, or source file nam
 
 `ledgers/factorial_{split}_{arm}_s{seed}.json` hold the 50 ledgers of the split x stem normalization x audio control analysis; `code/latih_faktorial.py` is the training script and `python code/nilai_faktorial.py` recomputes the table from the ledgers (numpy and scipy only). `ledgers/factorial_protokol_terkunci.json`, `ledgers/factorial_amandemen_reproduksi.txt`, and `ledgers/factorial_cek_reproduksi.json` record the design written before the run and the reproduction checks. The analysis is post hoc.
 
+## Symmetric feature normalization (Supplementary Table S35)
+
+`ledgers/symmetric_{arm}_s{seed}.json` hold the 50 ledgers of each arm (joint, audio, stem-free audio; five seeds); `code/latih_simetris.py` is the training script, `ledgers/symmetric_protokol_terkunci.json` the protocol written before training, and `python code/nilai_simetris.py` recomputes panel (a) from the ledgers (numpy only). The analysis is post hoc.
+
 ## Files that correspond to the current supplement
 
 These earlier ledgers all use the clips of the 895-clip archive with the first video extraction.
