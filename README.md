@@ -19,7 +19,11 @@ Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Arti
 
 `tabel_run_lama.md` keeps tables of earlier runs that were moved out of the supplement.
 
-No video, audio, face image, speaker identifier, folder name, or source file name is included. A speaker fold is not the same as a child, so only the `child42_*` ledgers use child-grouped folds, and that grouping is unverified.
+No video, audio, face image, speaker identifier, folder name, or source file name is included. A speaker fold is not the same as a child, so only the `child42_*` and `factorial_anak42_*` ledgers use child-grouped folds, and that grouping is unverified.
+
+## Factorial analysis (Supplementary Table S31)
+
+`ledgers/factorial_{split}_{arm}_s{seed}.json` hold the 50 ledgers of the split x stem normalization x audio control analysis; `code/latih_faktorial.py` is the training script and `python code/nilai_faktorial.py` recomputes the table from the ledgers (numpy and scipy only). `ledgers/factorial_protokol_terkunci.json`, `ledgers/factorial_amandemen_reproduksi.txt`, and `ledgers/factorial_cek_reproduksi.json` record the design written before the run and the reproduction checks. The analysis is post hoc.
 
 ## Files that correspond to the current supplement
 

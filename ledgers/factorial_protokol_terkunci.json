@@ -1,0 +1,18 @@
+{
+  "locked_on": "2026-12-27T20:32:56",
+  "status": "post hoc; written after all earlier folder-split and child-grouped results were seen",
+  "question": "which of split, stem normalization, or audio control changes the decision",
+  "design": "2 x 2 x 2: split (50 folders, 42 child groups) x stem (BatchNorm, GroupNorm) x audio control (zero crop through the stem, stem-free); joint minus audio",
+  "seed_offsets": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "summary": "fold metrics averaged over five seeds",
+  "gain_rule": "Equation (2), unchanged",
+  "report_all_cells": true,
+  "bootstrap_seed": 20261360,
+  "reuse": "existing ledgers only if retrained check folds give identical predictions and epochs"
+}
