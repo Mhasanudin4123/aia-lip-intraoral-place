@@ -1,6 +1,6 @@
 """Dua analisis lanjutan pada split utama 50 fold (post hoc, ditulis sebelum dilatih).
 
-A. lima_seed : arm Table 3 (audio, mouth, joint; BatchNorm2d) dengan empat seed tambahan.
+A. lima_seed : arm Table 2 (audio, mouth, joint; BatchNorm2d) dengan empat seed tambahan.
    Seed 0 adalah ledger yang sudah ada. Split, inner split, CMVN, dan Equation (2) tidak berubah;
    offset seed hanya mengubah inisialisasi dan urutan batch.
 B. akustik   : baseline akustik lebih kuat, Whisper-Tiny + rata-rata 12 lapis WavLM-Base+ + forman,
@@ -250,7 +250,7 @@ def main() -> None:
             "status": "post hoc; written after the single-seed folder-split and child-grouped results were seen",
             "split": "locked 50-folder split, seeds and inner splits",
             "seed_offsets": list(OFFSETS),
-            "lima_seed": "Table 3 arms; fold metrics averaged over five seeds",
+            "lima_seed": "Table 2 arms; fold metrics averaged over five seeds",
             "akustik": "Whisper-Tiny + mean of 12 WavLM-Base+ layers + formants; audio (stem never run) and joint",
             "primary_contrast": "joint minus audio", "gain_rule": "Equation (2)",
             "report_all_runs": True, "bootstrap_seed": BOOT,

@@ -14,7 +14,7 @@ Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Arti
 | `film`, `gated` | Conditional fusion operators |
 | `mouth3d`, `crop96_*`, `frontend_head`, `fusion_*` | Higher-capacity visual variants and pretrained fusion |
 | `child42_*` | One fold per child group (42 groups) |
-| `lima_seed_*` | Table 3 arms with four further training seeds |
+| `lima_seed_*` | Table 2 arms with four further training seeds |
 | `akustik_*` | Stronger acoustic baseline (Whisper-Tiny, WavLM layer mean, formants) |
 
 `tabel_run_lama.md` keeps tables of earlier runs that were moved out of the supplement.

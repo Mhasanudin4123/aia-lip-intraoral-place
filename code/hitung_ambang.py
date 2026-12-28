@@ -1,4 +1,4 @@
-"""Equation (2) decisions for the rows of Table 4 at macro-F1 thresholds 0.02 to 0.08 (post hoc, ledgers only)."""
+"""Equation (2) decisions for the rows of Table 3 at macro-F1 thresholds 0.02 to 0.08 (post hoc, ledgers only)."""
 import json
 from pathlib import Path
 
