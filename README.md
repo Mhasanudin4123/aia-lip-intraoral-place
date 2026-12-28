@@ -1,6 +1,6 @@
 # De-identified ledgers and code: visual place-of-articulation cues
 
-Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Articulation Information to Audio? A Controlled Evaluation on Hospital Speech-Therapy Recordings".
+Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Articulation Information to Audio in Children's Speech-Therapy Recordings? A Single-Centre Robustness Analysis".
 
 ## Contents
 
