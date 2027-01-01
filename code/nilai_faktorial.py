@@ -1,4 +1,4 @@
-"""Recompute Supplementary Table S31 from ledgers/factorial_*.json. Needs numpy and scipy."""
+"""Recompute Supplementary Table S29 from ledgers/factorial_*.json. Needs numpy and scipy."""
 import json
 from pathlib import Path
 

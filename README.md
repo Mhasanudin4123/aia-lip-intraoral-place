@@ -5,7 +5,7 @@ Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Arti
 ## Contents
 
 - `ledgers/`: per-fold reference labels and predictions (`fold`, `seed`, `y_true`, `y_pred` or `proba`). Place classes are 0 = labial, 1 = alveolar, 2 = labiodental.
-- `code/`: training and scoring scripts as run, with local paths replaced by `<PROJECT_ROOT>` and one private folder mapping removed. The scripts import data loaders and model classes from a private companion project and need the restricted recordings, so **they document the procedure but do not run on their own**.
+- `code/`: training and scoring scripts as run, with local paths replaced by `<PROJECT_ROOT>` and one private folder mapping removed. The scripts import data loaders and model classes from a private companion project and need the restricted recordings, so **they document the procedure but do not run on their own**. Table numbers in the comments of the older scripts follow earlier drafts.
 
 | Ledger name | Analysis |
 |---|---|
@@ -21,11 +21,11 @@ Companion files for the unpublished manuscript "Does Lip Video Add Place-of-Arti
 
 No video, audio, face image, speaker identifier, folder name, or source file name is included. A speaker fold is not the same as a child, so only the `child42_*` and `factorial_anak42_*` ledgers use child-grouped folds, and that grouping is unverified.
 
-## Factorial analysis (Supplementary Table S31)
+## Factorial analysis (Supplementary Table S29)
 
 `ledgers/factorial_{split}_{arm}_s{seed}.json` hold the 50 ledgers of the split x stem normalization x audio control analysis; `code/latih_faktorial.py` is the training script and `python code/nilai_faktorial.py` recomputes the table from the ledgers (numpy and scipy only). `ledgers/factorial_protokol_terkunci.json`, `ledgers/factorial_amandemen_reproduksi.txt`, and `ledgers/factorial_cek_reproduksi.json` record the design written before the run and the reproduction checks. The analysis is post hoc.
 
-## Symmetric feature normalization (Supplementary Table S35)
+## Symmetric feature normalization (Supplementary Table S33)
 
 `ledgers/symmetric_{arm}_s{seed}.json` hold the 50 ledgers of each arm (joint, audio, stem-free audio; five seeds); `code/latih_simetris.py` is the training script, `ledgers/symmetric_protokol_terkunci.json` the protocol written before training, and `python code/nilai_simetris.py` recomputes panel (a) from the ledgers (numpy only). The analysis is post hoc.
 
@@ -35,11 +35,11 @@ These earlier ledgers all use the clips of the 895-clip archive with the first v
 
 | File | Supplementary table |
 |---|---|
-| `ledgers/frozen_frontend_folds.json`, `ledgers/frozen_frontend_summary.json` | S6 |
-| `ledgers/onset_contrasts.json`, `ledgers/onset_vectors.csv` | S11 and S12 (`onset_vectors.csv` carries pair-folder labels only) |
-| `ledgers/threshold_lock.json` | S13 |
-| `ledgers/empty_crop_illumination.json` | S14, panels (a) and (b) |
-| `ledgers/empty_mask_purified_audio.json`, `..._mouth.json`, `..._joint.json`, `ledgers/empty_mask_summary.json` | S14, panels (c) and (d) |
+| `ledgers/frozen_frontend_folds.json`, `ledgers/frozen_frontend_summary.json` | not in the current supplement |
+| `ledgers/onset_contrasts.json`, `ledgers/onset_vectors.csv` | S9 and S10 (`onset_vectors.csv` carries pair-folder labels only) |
+| `ledgers/threshold_lock.json` | S11 |
+| `ledgers/empty_crop_illumination.json` | S12, panels (a) and (b) |
+| `ledgers/empty_mask_purified_audio.json`, `..._mouth.json`, `..._joint.json`, `ledgers/empty_mask_summary.json` | not in the current supplement |
 
 ## Earlier analyses that the current manuscript does not report
 
@@ -53,8 +53,6 @@ The remaining ledgers belong to earlier analyses. Most of them store the five pa
 - `place96_iteration1_summary`, `place96_iteration2_summary`, `place96_layer_pooling_summary`
 - `rater_sheet_audit` (discarded rating sheets; not a label audit)
 - `cohort_summary`, `mouth_archive_status`
-
-The files in `figures/` belong to an earlier version of the manuscript.
 
 The files in `figures/` belong to an earlier version of the manuscript.
 

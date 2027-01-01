@@ -1,4 +1,4 @@
-"""Recompute Supplementary Table S35(a) from ledgers/symmetric_*.json. Needs numpy only."""
+"""Recompute Supplementary Table S33(a) from ledgers/symmetric_*.json. Needs numpy only."""
 import json
 from pathlib import Path
 
